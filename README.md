@@ -19,3 +19,4 @@ This project is a responsive implementation of the Frontend Mentor "News Homepag
 * HTML5
 * CSS3
 * JavaScript
+* Tailwind

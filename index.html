@@ -1,60 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
   <title>Frontend Mentor | News homepage</title>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
 </head>
-<body>
 
-  Home
-  New
-  Popular
-  Trending
-  Categories
+<body class="bg-[var(--off-white)] font-inter text-[15px]">
+  <div id="overlay" class="fixed inset-0 bg-black/50 hidden z-40"></div>
+  <div class="max-w-[1110px] mx-auto px-4 py-8">
 
-  The Bright Future of Web 3.0?
+    <header class="mb-8">
+      <nav class="flex items-center justify-between">
+        <img src="./images/logo.svg" alt="News homepage logo">
 
-  We dive into the next evolution of the web that claims to put the power of the platforms back into the hands of the people. 
-  But is it really fulfilling its promise?
+        <img src="./images/icon-menu.svg" alt="Open menu" class="md:hidden cursor-pointer" id="menu-icon">
 
-  Read more
+        <ul class="md:flex gap-8 text-[var(--dark-grayish-blue)] font-bold hidden" id="menu">
+          <li class=" hover:text-[var(--soft-red)] "><a href="#">Home</a></li>
+          <li class=" hover:text-[var(--soft-red)] "><a href="#">New</a></li>
+          <li class=" hover:text-[var(--soft-red)] "><a href="#">Popular</a></li>
+          <li class=" hover:text-[var(--soft-red)] "><a href="#">Trending</a></li>
+          <li class=" hover:text-[var(--soft-red)] "><a href="#">Categories</a></li>
+        </ul>
+        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 p-8 hidden md:hidden bg-[var(--off-white)] z-50">
+          <img src="./images/icon-menu-close.svg" alt="Close menu" class="block ml-auto mb-8 cursor-pointer"
+            id="close-menu">
 
-  New 
+          <ul class="flex flex-col gap-6 text-lg text-[var(--dark-grayish-blue)] font-bold">
+            <li class="hover:text-[var(--soft-red)]"><a href="#">Home</a></li>
+            <li class="hover:text-[var(--soft-red)]"><a href="#">New</a></li>
+            <li class="hover:text-[var(--soft-red)]"><a href="#">Popular</a></li>
+            <li class="hover:text-[var(--soft-red)]"><a href="#">Trending</a></li>
+            <li class="hover:text-[var(--soft-red)]"><a href="#">Categories</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
 
-  Hydrogen VS Electric Cars
-  Will hydrogen-fueled cars ever catch up to EVs?
+    <main>
+      <div class="grid gap-8 md:grid-cols-[2fr_1fr]">
+        <section class="mb-5 md:mb-0">
+          <picture>
+            <source media="(min-width: 768px)" srcset="./images/image-web-3-desktop.jpg">
+            <img src="./images/image-web-3-mobile.jpg" alt="Abstract Web 3.0 blocks" class="w-full">
+          </picture>
 
-  The Downsides of AI Artistry
-  What are the possible adverse effects of on-demand AI image generation?
+          <div class="grid gap-3 mt-6 md:grid-cols-[1fr_1fr]">
+            <h1 class="text-[var(--very-dark-blue)] text-4xl md:text-5xl font-extrabold leading-none">
+              The Bright Future of Web 3.0?
+            </h1>
 
-  Is VC Funding Drying Up?
-  Private funding by VC firms is down 50% YOY. We take a look at what that means.
+            <div>
+              <p class="text-[var(--dark-grayish-blue)] leading-7">
+                We dive into the next evolution of the web that claims to put the power of the platforms back into the
+                hands of the people. But is it really fulfilling its promise?
+              </p>
 
-  01
-  Reviving Retro PCs
-  What happens when old PCs are given modern upgrades?
+              <a href="#"
+                class="inline-block mt-6 bg-[var(--soft-red)] text-[var(--very-dark-blue)] uppercase tracking-[4px] font-bold px-8 py-3 hover:bg-[var(--very-dark-blue)] hover:text-[var(--off-white)]">
+                Read more
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="flex flex-col bg-[var(--very-dark-blue)] text-[var(--off-white)] px-6 py-8">
+          <h2 class="text-[var(--soft-orange)] text-3xl font-extrabold mb-2">New</h2>
 
-  02
-  Top 10 Laptops of 2022
-  Our best picks for various needs and budgets.
+          <div class="flex flex-col gap-7">
+            <article class="border-b border-[var(--grayish-blue)] pb-7">
+              <h3 class="text-lg font-bold mb-2 hover:text-[var(--soft-orange)]">
+                <a href="#">Hydrogen VS Electric Cars</a>
+              </h3>
+              <p class="text-[var(--grayish-blue)] leading-6">
+                Will hydrogen-fueled cars ever catch up to EVs?
+              </p>
+            </article>
 
-  03
-  The Growth of Gaming
-  How the pandemic has sparked fresh opportunities.
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+            <article class="border-b border-[var(--grayish-blue)] pb-7">
+              <h3 class="text-lg font-bold mb-2 hover:text-[var(--soft-orange)]">
+                <a href="#">The Downsides of AI Artistry</a>
+              </h3>
+              <p class="text-[var(--grayish-blue)] leading-6">
+                What are the possible adverse effects of on-demand AI image generation?
+              </p>
+            </article>
+
+            <article>
+              <h3 class="text-lg font-bold mb-2 hover:text-[var(--soft-orange)]">
+                <a href="#">Is VC Funding Drying Up?</a>
+              </h3>
+              <p class="text-[var(--grayish-blue)] leading-6">
+                Private funding by VC firms is down 50% YOY. We take a look at what that means.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="grid gap-8 mt-16 lg:grid-cols-3">
+        <article class="grid grid-cols-[100px_1fr] gap-6">
+          <img src="./images/image-retro-pcs.jpg" alt="Retro PC" class="w-[100px] h-[130px] object-cover">
+
+          <div>
+            <p class="text-[var(--soft-red)] text-3xl font-extrabold mb-2">01</p>
+            <h3 class="text-[var(--very-dark-blue)] text-lg font-extrabold mb-2 hover:text-[var(--soft-red)]">
+              <a href="#">Reviving Retro PCs</a>
+            </h3>
+            <p class="text-[var(--dark-grayish-blue)] leading-6">
+              What happens when old PCs are given modern upgrades?
+            </p>
+          </div>
+        </article>
+
+        <article class="grid grid-cols-[100px_1fr] gap-6">
+          <img src="./images/image-top-laptops.jpg" alt="Top Laptops" class="w-[100px] h-[130px] object-cover">
+
+          <div>
+            <p class="text-[var(--soft-red)] text-3xl font-extrabold mb-2">02</p>
+            <h3 class="text-[var(--very-dark-blue)] text-lg font-extrabold mb-2 hover:text-[var(--soft-red)]">
+              <a href="#">Top 10 Laptops of 2022</a>
+            </h3>
+            <p class="text-[var(--dark-grayish-blue)] leading-6">
+              Our best picks for various needs and budgets.
+            </p>
+          </div>
+        </article>
+
+        <article class="grid grid-cols-[100px_1fr] gap-6">
+          <img src="./images/image-gaming-growth.jpg" alt="Gaming Growth" class="w-[100px] h-[130px] object-cover">
+
+          <div>
+            <p class="text-[var(--soft-red)] text-3xl font-extrabold mb-2">03</p>
+            <h3 class="text-[var(--very-dark-blue)] text-lg font-extrabold mb-2 hover:text-[var(--soft-red)]">
+              <a href="#">The Growth of Gaming</a>
+            </h3>
+            <p class="text-[var(--dark-grayish-blue)] leading-6">
+              How the pandemic has sparked fresh opportunities.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+    </footer>
+  </div>
+  <script src="./index.js"></script>
 </body>
+
 </html>
